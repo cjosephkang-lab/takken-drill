@@ -181,7 +181,7 @@ export function NumbersSheet({ onClose, records, onRecord }: Props) {
                   type="button"
                   onClick={() => setShown(true)}
                 >
-                  頭の中で答えてから、答えを見る
+                  頭の中で解答してから、正解を見る
                 </button>
               )}
             </div>

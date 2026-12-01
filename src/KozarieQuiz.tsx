@@ -48,7 +48,7 @@ const videoTitle = (id: string) =>
 export function KozarieQuiz(props: Props) {
   return (
     <OxQuiz
-      description="YouTubeの一問一答動画と2026年改正点の動画から作った○×問題。問題文は動画の解説から組み立て直したもので、本試験の原文ではない。"
+      description="YouTubeの一問一答動画と2026年改正点の動画から作った○×問題。問題文は動画の解説をもとに再構成したもので、本試験の原文ではない。"
       groupNoun="動画"
       groups={kozarieVideos}
       {...props}
@@ -141,7 +141,7 @@ export function RuleQuiz(props: Props) {
   return (
     <OxQuiz
       {...props}
-      description="平成29年〜令和8年の過去問で2回以上出た規則ごとに、正しい文と、主体・数字・範囲・例外を1か所変えた誤りの文を○×で解く。AIが2027年4月1日時点の条文・一次情報で作り、別のAIが1問ずつ独立に確かめて正しいと確認できた問だけを載せている。"
+      description="平成29年〜令和8年の過去問で2回以上出た規則ごとに、正しい文と、主体・数字・範囲・例外を1か所変えた誤りの文を○×で解く。AIが2027年4月1日時点の条文・一次情報で作り、別のAIが1問ずつ独立に検証して正しいと確認できた問だけを載せている。"
       groupNoun="論点"
       groups={ruleGroups}
       questions={ruleQuestions}

@@ -481,7 +481,7 @@ export function MockExam({
             if (
               unanswered === 0 ||
               window.confirm(
-                `まだ答えていない問題が${unanswered}問あります。採点しますか？`,
+                `まだ解答していない問題が${unanswered}問あります。採点しますか？`,
               )
             ) {
               trackMetric("mock_score_view", {
