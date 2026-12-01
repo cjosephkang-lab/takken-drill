@@ -178,7 +178,7 @@ const STATUS_LABELS: Record<string, string> = {
   [UNSURE]: "自信がなかった問題",
   [CONFIDENT_WRONG]: "自信があったのに間違えた問題",
   [REPEATED_WRONG]: "何度も間違えた問題（未定着）",
-  [ONCE_WRONG_UNCONFIRMED]: "1回間違えた問題（直した後の確認待ち）",
+  [ONCE_WRONG_UNCONFIRMED]: "1回間違えた問題（正解した後の確認待ち）",
   [WEEKLY_REVIEW]: "週1回の復習（本番で落とした論点・未定着）",
   [CONFIDENT_RETEST]: "自信ありの誤答の再テスト（1週間後）",
   [DUE]: "復習する問題",
@@ -2982,7 +2982,7 @@ function App() {
                 1回間違えた・確認待ち {onceWrongUnconfirmedCount}問
               </span>
               <span className="ml-2 text-xs text-slate-600">
-                直した後まだ1回しか正解していない
+                間違えた後、まだ1回しか正解していない
               </span>
             </button>
             <button
@@ -3276,7 +3276,7 @@ function App() {
                     何度も間違えた問題（未定着）
                   </option>
                   <option value={ONCE_WRONG_UNCONFIRMED}>
-                    1回間違えた問題（直した後の確認待ち）
+                    1回間違えた問題（正解した後の確認待ち）
                   </option>
                   <option value={WEEKLY_REVIEW}>
                     週1回の復習（本番で落とした論点・未定着）
@@ -3504,8 +3504,8 @@ function App() {
                   type="button"
                 >
                   {unsureMark
-                    ? "自信なしで答える（正解でも復習に残す）"
-                    : "自信がない場合はここを押してから答える"}
+                    ? "自信なしで解答する（正解でも復習に残す）"
+                    : "自信がない場合はここを押してから解答する"}
                 </button>
               ) : null}
 
@@ -3953,7 +3953,7 @@ function App() {
 
               <p className="mt-3 text-xs leading-5 text-slate-500">
                 予測は、各問題を初めて解いた時の正誤だけから、論点ごとの出題数で
-                50問に積み上げたものです（同じ問題を繰り返した正解は数えません）。
+                50問に積み上げたものです（同じ問題を繰り返した正解は集計に含めません）。
                 80%の確率で {prediction.low}〜{prediction.high}点の範囲。
                 根拠にした初回の解答は {prediction.evidenceCount}問（累計正答率
                 {accuracy}%とは別物です）。合格ラインは過去10年で
@@ -4312,7 +4312,7 @@ function App() {
               混同している論点を比較
             </h2>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              誤答の履歴から、取り違えている論点の組を夜間に推定したものです。2つの論点の問題を交互に解いて、違いを確かめます。
+              誤答の履歴から、取り違えている論点の組を夜間に推定したものです。2つの論点の問題を交互に解いて、違いを確認します。
             </p>
             {insights?.confusionPairs?.length ? (
               <ul className="mt-3 space-y-2">
