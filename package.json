@@ -30,6 +30,11 @@
     "tailwindcss": "latest",
     "typescript": "latest",
     "vite": "^8.4.6",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "^1.14.7"
+    }
   }
 }
